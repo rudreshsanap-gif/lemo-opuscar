@@ -1,6 +1,6 @@
 ---
 name: quiz-video
-description: Make a finished vertical quiz video (1080x1920 MP4 with music, sound effects and a countdown) for Instagram Reels, YouTube Shorts or TikTok, on any topic and in any language. Ten question types that can be mixed - missing letters, unscramble the word, guess from emojis, guess the flag, multiple choice A/B/C/D, true or false, guess the picture or shadow, find the odd one out, riddles and "who am I" clues, and plain questions such as maths, GK and capitals. Use this skill whenever someone wants a quiz video, quiz reel, trivia short, brain teaser, riddle, guessing game or "can you get 10/10" style clip, asks for "another quiz" or "part 2", names a topic and wants it as a quiz for social media, or shares a screenshot of such a reel and wants one like it, even if they never say the word skill or only say "make a guess the movie video". Not for quizzes people fill in on a page, a form or paper.
+description: Make a finished vertical quiz video (1080x1920 MP4 with music, sound effects and a countdown) for Instagram Reels, YouTube Shorts or TikTok, on any topic, in English. Ten question types that can be mixed - missing letters, unscramble the word, guess from emojis, guess the flag, multiple choice A/B/C/D, true or false, guess the picture or shadow, find the odd one out, riddles and "who am I" clues, and plain questions such as maths, GK and capitals. Use this skill whenever someone wants a quiz video, quiz reel, trivia short, brain teaser, riddle, guessing game or "can you get 10/10" style clip, asks for "another quiz" or "part 2", names a topic and wants it as a quiz for social media, or shares a screenshot of such a reel and wants one like it, even if they never say the word skill or only say "make a guess the movie video". Not for quizzes people fill in on a page, a form or paper.
 ---
 
 # Quiz video
@@ -48,7 +48,7 @@ The first run installs one drawing library from npm (and ffmpeg, if the machine 
 ## Defaults
 
 - 10 questions in a list, 6 on the stage; easy first, the last one hardest. This lands at 40 to 55 seconds, and short feeds reward watching to the end, so go past 60 only when asked.
-- English, unless they write in another language or ask for one: then everything on screen is in that language, `labels`, `intro.hook` and `outro` included. Fonts for Indian scripts, Arabic, Cyrillic, Chinese, Japanese, Korean and Thai are fetched by themselves.
+- English only: title, questions, answers, labels, closing lines and voice, even when the request is written in another language or the topic is local. Use another language only when the person names it for that video (the engine can: `labels`, `intro.hook` and `outro` then need translating too, and fonts for other scripts are fetched by themselves).
 - No voice, just music and effects, like most of these reels. With a voice: `python3 $SKILL/scripts/voice.py content.json`, then `"voice": true`, then preview again, because questions grow to fit the speech. It uses Microsoft Edge's online voices; the person's own recordings under the same file names are better for a channel that earns money.
 - Theme and background icons that fit the topic, and a different `theme` from their last video unless it's a series, which should look the same each time.
 - Thin outlines. `outline` can thicken them, but heavy strokes were tried and looked clumsy.

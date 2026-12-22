@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gk-options-voice
+expected_outcome: |
+  A vertical MP4 with five general knowledge questions about India, four options each, with all on-screen text and the voice in English although the request is in Hinglish.

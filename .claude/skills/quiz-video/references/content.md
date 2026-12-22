@@ -24,7 +24,7 @@ Paths to pictures, music, voice and fonts are relative to `content.json`. Emojis
 | `pace` | `fast`, `normal`, `slow`, or a number that multiplies thinking time | `normal` |
 | `handle` | a page name, small at the bottom; only when asked for | none |
 | `layout` | `list` or `stage` | by kind |
-| `labels` | `{ "easy", "medium", "hard", "bonus", "true", "false" }` in another language | English |
+| `labels` | `{ "easy", "medium", "hard", "bonus", "true", "false" }` to change the words on the level tabs and buttons | English |
 | `levels` | `false` hides the easy/medium/hard labels | shown |
 | `finale` | `false` drops the held silence and confetti on the last question | on |
 | `pool` | `letters` only: `"countries"`, or a list of all words the answer could be. A mask that fits two of them is refused | none |
@@ -63,7 +63,7 @@ Paths to pictures, music, voice and fonts are relative to `content.json`. Emojis
 - `zoom`: starts very close and opens up. `focus` `[x, y]` from 0 to 1 is where, `zoom` how close (5).
 - `pixel`: big blocks that get finer. `tiles`: a grid that falls away. `none`: shown plainly.
 
-**oddone**: `emoji` (the crowd) and `odd` (another emoji, or `"flip"` / `"turn"` for the same one mirrored / upside down). Optional `question`, `grid` `[columns, rows]` (3 to 8), `at` `[column, row]`. The answer writes itself, in English; give `answer` in another language.
+**oddone**: `emoji` (the crowd) and `odd` (another emoji, or `"flip"` / `"turn"` for the same one mirrored / upside down). Optional `question`, `grid` `[columns, rows]` (3 to 8), `at` `[column, row]`. The answer writes itself; give `answer` to word it yourself.
 
 **clues**: `clues` (2 to 4 lines, hardest first) and `answer`; optional `question` such as `"Who am I?"`.
 
@@ -76,7 +76,7 @@ Paths to pictures, music, voice and fonts are relative to `content.json`. Emojis
 
 ## Voice
 
-`python3 scripts/voice.py content.json` writes `voice/intro.mp3`, `q1.mp3`, `a1.mp3` … `outro.mp3`; then set `"voice": true`. It speaks the question and the answer (for letters, emojis and flags only the answer). `"voice": { "name": "hi-IN-SwaraNeural", "rate": "+10%", "dir": "voice" }` picks another voice; `voice.py --list hi` lists them. Only changed lines are spoken again. Recordings with the same names (`.wav`, `.mp3`, `.m4a`) replace any clip, and missing clips are simply silent.
+`python3 scripts/voice.py content.json` writes `voice/intro.mp3`, `q1.mp3`, `a1.mp3` … `outro.mp3`; then set `"voice": true`. It speaks the question and the answer (for letters, emojis and flags only the answer). `"voice": { "name": "en-US-AvaNeural", "rate": "+10%", "dir": "voice" }` picks another voice; `voice.py --list en` lists them (`en-IN`, `en-GB` … for an accent). Only changed lines are spoken again. Recordings with the same names (`.wav`, `.mp3`, `.m4a`) replace any clip, and missing clips are simply silent.
 
 ## Looks
 

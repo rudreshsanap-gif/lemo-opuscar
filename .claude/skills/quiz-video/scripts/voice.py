@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Speak a quiz: python3 voice.py content.json [--voice en-US-AndrewNeural] [--rate +8%] [--list hi] [--force]
+"""Speak a quiz: python3 voice.py content.json [--voice en-US-AndrewNeural] [--rate +8%] [--list en] [--force]
 Writes <folder of content.json>/voice/intro.mp3, q1.mp3, a1.mp3 … outro.mp3; then put "voice": true in content.json.
 Uses Microsoft Edge's online voices (no key; needs speech.platform.bing.com). A person's own recordings with the same names work too."""
 import asyncio, json, os, re, subprocess, sys

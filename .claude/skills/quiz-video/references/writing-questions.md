@@ -31,7 +31,7 @@ One clear theme per video beats a mixture, and the title should say what to do: 
 - **Science and school**: `choice` with a `fact`; body, planets, inventions, chemical symbols.
 - **Language**: spelling (`choice` between spellings), opposites, idioms from emojis, unscramble.
 - **Animals and food**: shadows, zoom, odd one out, "which animal am I" clues.
-- **Local GK** (states, festivals, freedom fighters, cricket): `choice` in the local language with a voice.
+- **Local GK** (states, festivals, freedom fighters, cricket): `choice` with a voice, in English.
 - **Myths**: `truefalse`.
 - **Kids**: `slow`, `chill`, shadows, colours, counting; six questions.
 - **A series**: same theme, title and mascot, `"subtitle": "Part 2"`, new questions. Read the earlier `content.json` files first so nothing repeats.

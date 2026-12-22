@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The voice speaks Hindi.
+The voice speaks English.
