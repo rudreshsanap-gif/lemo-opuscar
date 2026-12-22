@@ -1,6 +1,6 @@
 # Custom items
 
-Use this when nothing in `items.md` fits: a machine, a planet with rings, a wave tank, a yo-yo. Start from `examples/custom-crank.js`; it shows every part in about 20 lines.
+Use this when nothing in `items.md` fits: a machine, a planet with rings, a wave tank, a yo-yo. Start from `examples/custom-crank.js`; it shows every part in about 20 lines, for both formats.
 
 An item is a plain object. Only the first group is required.
 
@@ -44,11 +44,13 @@ Write the real equation in SI units and real time, then a scale in pixels per me
 
 ## In 9:16
 
-After `vertical()` the roles of the two directions swap, since the paper flows down:
+`import { V } from './kit/timeline.js'`: `V` is true when the film is made with `--vertical`. The two directions then swap roles, since the paper flows down:
 
-- `ox: t => px` is now the moving part that gives pitch and colour. Keep it inside 186 to 894 (the middle is 540) and use most of that width. `y` may be a number or a function; the object has room from about 540 to 1160.
-- `pen: 1235` is the y of the pen; the paper runs from there to 1870. `axis: [540]` are vertical lines, `K.X(t)` gives the y of time t.
-- `K.bracket(t0, t1, …, 'label')` and `K.moment(t, 'label')` both draw one line across the paper at that time, with the label at its left end; their other numbers are ignored.
-- `y2` and `penIsObject` are for 16:9 only.
+- `ox: t => px` is the moving part that gives pitch and colour. Keep it inside 186 to 894 (the middle is 540) and use most of that width. `y` may be a number or a function; the object has room from about 540 to 1160.
+- `pen` is the y of the pen, 1235 if left out; the paper runs from there to 1870. `axis: [540]` are vertical lines, `K.X(t)` gives the y of time t.
+- `K.bracket(t0, t1, …, 'label')` and `K.moment(t, 'label')` both draw one line across the paper at that time, with the label at its left end; their other numbers are ignored. `K.note` starts at x instead of being centred on it.
+- `y2` is the sideways place of the second graph. `K.low(y)` fades your own marks near the bottom, as the kit does with its own.
+
+The simplest way is one function that places a point: upright in 16:9, lying on its side in 9:16, as `place` does in the crank example. Turn only things that may lie on their side: a spring on a table is still true, a ball falling sideways is not.
 
 Once the stills look right, set `vertical: true` on the item, which tells `check` that you looked.

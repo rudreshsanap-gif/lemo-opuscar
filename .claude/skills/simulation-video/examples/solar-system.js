@@ -1,7 +1,5 @@
-// The solar system in 9:16 (1080x1920). Copy it over film.js in a new folder.
-import { vertical } from './kit/timeline.js';
+// The solar system, six clips, about 86 s. Copy to film.js. Works in both formats; made for 9:16 (add --vertical).
 import { orbit, seenFrom, planetAt, crossing, PLANETS } from './kit/motions.js';
-vertical();
 
 const JPL = 'orbits: JPL mean elements', FACT = 'length of the year: NASA planetary fact sheet';
 // Pluto and Neptune: when is Pluto the one closer to the Sun?

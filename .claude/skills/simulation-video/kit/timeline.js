@@ -2,7 +2,7 @@
 export const TAU = Math.PI * 2;
 // 16:9: the object stands on the right, the paper flows left, height is the pitch. MID +- HALF: the band in which height becomes colour and pitch
 export let V = false, W = 1920, H = 1080, CY = 560, MID = 560, HALF = 260, LX = 110, PEN = 1290, FAR = 110;
-// 9:16, for phones: call vertical() before making any item. The object stands on top, the paper flows down, and left to right is the pitch, right is high, like a piano
+// 9:16, for phones: "--vertical" on any command switches to it before film.js is read. The object stands on top, the paper flows down, and left to right is the pitch, right is high, like a piano
 export function vertical() { V = true; W = 1080; H = 1920; CY = 850; MID = 540; HALF = 354; LX = 64; PEN = 1235; FAR = 1870; }
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u, seg = (t, a, b) => clamp((t - a) / (b - a)), ss = u => u * u * (3 - 2 * u), eo = u => 1 - (1 - u) ** 3;
 const smoother = u => { u = clamp(u); return u * u * u * (u * (6 * u - 15) + 10); };
@@ -20,6 +20,6 @@ export function timeline(film) {
   // which item is on, which one is leaving, how far into the gap we are
   const now = T => { let i = 0; while (i < items.length - 1 && T >= items[i].t0 + items[i].run) i++; const it = items[i], old = i && T < it.t0 ? items[i - 1] : null; return { i, it, old, u: old ? T - old.t0 - old.run : TR }; };
   // the light (x, y) and its pen (px, py), always level with it (9:16: straight below it). It leaves a moving object and lands on the next one; it never jumps and never goes out
-  const light = T => { const { it, old, u } = now(T), at = (o, t) => { const x = o.ox(t), y = o.y(t); return V ? { x, y, px: x, py: o.pen } : { x, y, px: o.penIsObject ? x : o.pen, py: y }; }, b = at(it, T - it.t0); if (!old) return b; const a = at(old, T - old.t0), e = smoother(u / GL); return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), px: lerp(a.px, b.px, e), py: lerp(a.py, b.py, e) }; };
+  const light = T => { const { it, old, u } = now(T), at = (o, t) => { const x = o.ox(t), y = o.y(t); return V ? { x, y, px: x, py: o.penIsObject ? y : o.pen } : { x, y, px: o.penIsObject ? x : o.pen, py: y }; }, b = at(it, T - it.t0); if (!old) return b; const a = at(old, T - old.t0), e = smoother(u / GL); return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), px: lerp(a.px, b.px, e), py: lerp(a.py, b.py, e) }; };
   return { items, DUR, TR, GL, now, light };
 }

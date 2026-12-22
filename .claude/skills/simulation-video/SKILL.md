@@ -17,7 +17,7 @@ Needs Node 18+, ffmpeg 5.1+ and npm access once per film folder. No browser, no 
 4. **Write `film.js`** (next section). Read `references/items.md` for the options of each kind; read `references/custom.md` only when no ready kind fits.
 5. **`node kit/sim.mjs check`**: proofs, missing sources, reading time, overlapping words, jumps of the light. Fix every `BAD`; read every `look`.
 6. **`node kit/sim.mjs stills`**, then look at `out/sheet.jpg` yourself. The check can't see that a shape is upside down, a symbol unrecognisable or a graph boring. `stills 12.5 30` gives full-size frames (also good as a thumbnail).
-7. **`node kit/sim.mjs render`** (1080p60; `--4k` for 4K takes 3 to 4 times longer). A one-minute film took about two and a half minutes on 4 cores, so run it in the background if commands time out. `preview` is half size and quicker.
+7. **`node kit/sim.mjs render`** (1920x1080 at 60 fps; `--vertical` for 1080x1920; `--4k` for 4K takes 3 to 4 times longer). A one-minute film took about two and a half minutes on 4 cores, so run it in the background if commands time out. `preview` is half size and quicker.
 8. **`node kit/sim.mjs test out/<film>.mp4`** follows the light and measures the pitch in the finished file. It catches what the earlier check can't, so run it on the file you deliver.
 9. **Send the MP4**, with the list of answers and where each fact came from. Say what was checked, and that you can't hear the sound yourself.
 
@@ -57,24 +57,27 @@ export default {
 | a physics motion | `motion(name)`: spring, pendulum, ball, wheel, resonance, coupled, fourier, doublePendulum |
 | anything else that moves | a custom item: `{ y: t => …, draw(K) {…} }` |
 
-`node kit/sim.mjs shapes` lists every ready name. `examples/` holds four films that work as they are: `six-kinds.js`, `eight-motions.js`, `custom-crank.js` and, in 9:16, `solar-system-vertical.js`.
+`node kit/sim.mjs shapes` lists every ready name. `examples/` holds four films that work as they are: `six-kinds.js`, `eight-motions.js`, `custom-crank.js` and `solar-system.js` (best in 9:16).
 
 ## Vertical (9:16)
 
-For Shorts, Reels, TikTok or "9:16", put these two lines at the top of `film.js`, before any item is made, because items take their size and place from the layout:
+Every film can be made in both formats from the same `film.js`. Add `--vertical` to a command and it works in 1080x1920 instead of 1920x1080:
 
-```js
-import { vertical } from './kit/timeline.js';
-vertical();
+```
+node kit/sim.mjs check --vertical
+node kit/sim.mjs stills --vertical        # out/sheet-vertical.jpg
+node kit/sim.mjs render --vertical        # out/<film>-vertical.mp4
 ```
 
-The film becomes 1080x1920: words on top, the object below them, and the paper flowing down. The light then hangs straight above its pen, so **left to right** is the pitch and the colour, with right high, like a piano. Words stay clear of the parts of the screen that phone apps cover with buttons. All commands work the same.
+Use it for Shorts, Reels, TikTok, "9:16", "vertical" or "for phone". When the user wants both, render both and test both files; when they name no format, make 16:9 for a normal YouTube video and 9:16 for a Short, and say which you made. `check` and look at the stills in each format you deliver, because the layouts differ.
 
-- `shape`, `country`, `symbol`, `orbit`, `seenFrom`, `track` and `fn` fit both formats. The ready physics motions (`motion('pendulum')` and the like) exist in 16:9 only: for those, write a custom item (`references/custom.md`, "In 9:16").
-- What matters is how wide a thing is, not how tall. A tall, narrow outline such as Chile gives a flat tune; `check` says so.
-- `y` in items and `toScreen` results are still screen pixels, but `HALF`, the axis and the pitch count from the middle of the width.
+In 9:16 the words stand on top, the object below them, and the paper flows down. The light hangs straight above its pen, so **left to right** is the pitch and the colour, with right high, like a piano. Words stay clear of the parts of the screen that phone apps usually cover with buttons.
 
-`check` and `test` follow whichever format the film uses.
+- Every ready kind works in both. Some physics motions turn, so that their real motion goes sideways: the spring lies on a smooth table, the bouncing ball becomes a puck on a tilted table (its own time, since only part of gravity pulls), the wheel a coin rolling along a ruler. The kit writes the matching title, numbers and proof, so if you write your own words for `spring`, `ball` or `wheel`, check that they fit both.
+- What matters in 9:16 is how wide a thing is, not how tall. A tall, narrow outline such as Chile gives a flat tune; `check` says so.
+- Custom items: `import { V } from './kit/timeline.js'` is true in 9:16; see `references/custom.md`.
+
+`test` sees from the file itself which format it is.
 
 ## What this style is, and why
 

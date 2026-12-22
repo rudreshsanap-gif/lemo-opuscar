@@ -79,12 +79,14 @@ For equations of motion without a formula: `const s = solve(([x, y, z]) => [dx, 
 | Name | Options (defaults) | Answer it writes |
 |---|---|---|
 | `spring` | `m: 1, k: 9` | the time of one bounce |
-| `pendulum` | `L: 2, angle: 90` | the true period at this angle, and how much longer than the textbook one. Under about 40° the height hardly changes, so the tune is flat |
-| `ball` | `h: 2, e: .8` | when endless bounces are over |
+| `pendulum` | `L: 2, angle: 90` | the true period at this angle, and how much longer than the textbook one. Under about 40° the height hardly changes, so in 16:9 the tune is flat; in 9:16 small angles sound fine |
+| `ball` | `h: 2, e: .8`, in 9:16 also `slope: 30` | when endless bounces are over |
 | `wheel` | `T: 2.2` | a cycloid arch is 8r |
 | `resonance` | `a: .02, w: 4.5` | how much each swing grows |
 | `coupled` | `m: .5, k: 18, c: 3.25` | when all the motion has crossed over |
 | `fourier` | `wave: 'square'` or `'saw'`, `N: [1, 2, 4, 8]` | the 9% overshoot |
 | `doublePendulum` | `L: .8, start: [143, 138], diff: .01` | when two almost equal starts part ways |
+
+With `--vertical` the spring lies on a table, the ball becomes a puck sliding down a tilted table (`slope` in degrees, no friction) and the wheel a coin rolling along a ruler, each with its own words and proof.
 
 Units are SI and time is real. To slow one down, change `L`, `m`, `k` or `h`.
