@@ -22,7 +22,7 @@ Paths to pictures, music, voice and fonts are relative to `content.json`. Emojis
 | `mascot` | the marker on the countdown bar: `buddy` (a face), `globe`, or any emoji | `buddy` |
 | `music` | `quiz` (bouncy, tense), `arcade` (fast, chiptune), `chill` (slow, soft), `none`, or a music file | `quiz` |
 | `pace` | `fast`, `normal`, `slow`, or a number that multiplies thinking time | `normal` |
-| `handle` | e.g. `"@myquizpage"`, small at the bottom | none |
+| `handle` | a page name, small at the bottom; only when asked for | none |
 | `layout` | `list` or `stage` | by kind |
 | `labels` | `{ "easy", "medium", "hard", "bonus", "true", "false" }` in another language | English |
 | `levels` | `false` hides the easy/medium/hard labels | shown |

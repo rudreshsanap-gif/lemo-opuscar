@@ -52,7 +52,7 @@ The first run installs one drawing library from npm (and ffmpeg, if the machine 
 - No voice, just music and effects, like most of these reels. With a voice: `python3 $SKILL/scripts/voice.py content.json`, then `"voice": true`, then preview again, because questions grow to fit the speech. It uses Microsoft Edge's online voices; the person's own recordings under the same file names are better for a channel that earns money.
 - Theme and background icons that fit the topic, and a different `theme` from their last video unless it's a series, which should look the same each time.
 - Thin outlines. `outline` can thicken them, but heavy strokes were tried and looked clumsy.
-- Their @handle only if they gave one; never invent one, and add no credit or watermark of your own.
+- No @name, credit or watermark on screen. The `handle` field is there only for when someone asks for their page name in the video; leave it out otherwise, never invent one, and don't offer it.
 - A `bonus` question that is never answered on screen is a good reason to comment. Offer it for `letters`, `scramble`, `emoji`, `flag` and `text`, and tell the person its answer.
 
 ## Things to steer away from

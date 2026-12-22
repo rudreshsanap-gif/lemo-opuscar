@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: emoji-food-reel
 expected_outcome: |
-  A vertical MP4 quiz of about 40 to 60 seconds with ten emoji puzzles about food, the handle on screen, and no question sent back to the user first.
+  A vertical MP4 quiz of about 40 to 60 seconds with ten emoji puzzles about food, no page name or watermark, and no question sent back to the user first.
