@@ -1,0 +1,12 @@
+{
+  "title": "Science Quiz", "subtitle": "Can you get 6 out of 6?", "kind": "choice", "theme": "ocean", "pattern": "science", "mascot": "buddy",
+  "questions": [
+    { "question": "Which planet is the largest in our solar system?", "options": ["Saturn", "Jupiter", "Neptune", "Earth"], "answer": "Jupiter" },
+    { "question": "What gas do plants take in to make food?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], "answer": "Carbon dioxide" },
+    { "question": "What is the chemical symbol for gold?", "options": ["Au", "Ag", "Go", "Gd"], "answer": "Au" },
+    { "question": "How many bones does an adult human have?", "options": ["186", "196", "216", "206"], "answer": "206" },
+    { "question": "Which animal is this?", "emoji": "🦦", "options": ["Beaver", "Badger", "Otter", "Weasel"], "answer": "Otter" },
+    { "question": "Which metal is liquid at room temperature?", "options": ["Tin", "Mercury", "Lead", "Zinc"], "answer": "Mercury", "fact": "Mercury melts at about −39 °C." }
+  ],
+  "outro": { "cta": "Comment your score" }
+}

@@ -1,0 +1,4 @@
+{
+  "title": "Guess the Flag", "subtitle": "how many do you know?", "kind": "flag", "theme": "ocean", "pattern": "travel", "mascot": "globe",
+  "questions": [ { "flag": "jp", "answer": "Japan" }, { "flag": "ca", "answer": "Canada" }, { "flag": "kr", "answer": "South Korea" }, { "flag": "za", "answer": "South Africa" }, { "flag": "ke", "answer": "Kenya" }, { "flag": "lk", "answer": "Sri Lanka" }, { "flag": "np", "answer": "Nepal" }, { "flag": "bt", "answer": "Bhutan" } ]
+}

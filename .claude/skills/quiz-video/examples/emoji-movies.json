@@ -1,0 +1,9 @@
+{
+  "title": "Guess the Movie", "subtitle": "from the emojis", "kind": "emoji", "theme": "midnight", "pattern": "movies", "mascot": "🍿", "music": "arcade",
+  "questions": [
+    { "emoji": "🦁👑", "answer": "The Lion King" }, { "emoji": "🕷️👨", "answer": "Spider-Man" }, { "emoji": "🚢🧊💔", "answer": "Titanic" }, { "emoji": "🐠🔍", "answer": "Finding Nemo" },
+    { "emoji": "🧑‍🍳🐀", "answer": "Ratatouille" }, { "emoji": "🏠🎈🎈", "answer": "Up" }, { "emoji": "🦖🏞️", "answer": "Jurassic Park" }, { "emoji": "👻🚫", "answer": "Ghostbusters" },
+    { "emoji": "🤫🐑🐑", "answer": "The Silence of the Lambs", "name": "Silence of the Lambs" }, { "emoji": "🏃🍫🪶", "answer": "Forrest Gump" }
+  ],
+  "outro": { "bonus": { "kind": "emoji", "emoji": "⏰🍊", "answer": "A Clockwork Orange" }, "cta": "Comment the movie" }
+}

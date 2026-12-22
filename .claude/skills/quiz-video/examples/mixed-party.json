@@ -1,0 +1,11 @@
+{
+  "title": "Brain Party", "subtitle": "every round is different", "theme": "candy", "pattern": "general", "layout": "stage", "music": "arcade",
+  "questions": [
+    { "kind": "picture", "question": "Whose shadow is this?", "emoji": "🐘", "effect": "shadow", "answer": "Elephant" },
+    { "kind": "truefalse", "question": "Bananas grow on trees.", "answer": false, "fact": "The banana plant is a giant herb." },
+    { "kind": "oddone", "emoji": "🐟", "odd": "flip" },
+    { "kind": "scramble", "question": "Unscramble the fruit", "answer": "ORANGE", "scrambled": "GNAROE" },
+    { "kind": "clues", "question": "What am I?", "clues": ["I have keys but no locks", "I have space but no room", "You can enter, but not go in"], "answer": "A keyboard" },
+    { "kind": "text", "question": "2, 6, 12, 20, 30, ?", "answer": "42", "fact": "The steps grow by 2 each time." }
+  ]
+}

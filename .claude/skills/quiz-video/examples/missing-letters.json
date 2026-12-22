@@ -1,0 +1,10 @@
+{
+  "title": "Guess the Country", "subtitle": "by its missing letters", "kind": "letters", "theme": "violet", "pattern": "travel", "mascot": "globe", "pool": "countries",
+  "intro": { "word": "COUNTRIES", "mask": "C_UNTR_ES" },
+  "questions": [
+    { "answer": "Canada", "mask": "C_N_D_", "icon": "flag:ca" }, { "answer": "Mexico", "mask": "M_X_CO", "icon": "flag:mx" }, { "answer": "Greece", "mask": "GR__C_", "icon": "flag:gr" }, { "answer": "Turkey", "mask": "T__K_Y", "icon": "flag:tr" },
+    { "answer": "Vietnam", "mask": "V__TN_M", "icon": "flag:vn" }, { "answer": "Ethiopia", "mask": "E_H__PI_", "icon": "flag:et" }, { "answer": "New Zealand", "icon": "flag:nz" }, { "answer": "Argentina", "icon": "flag:ar" },
+    { "answer": "Mozambique", "mask": "M_Z__B__U_", "icon": "flag:mz" }, { "answer": "Mauritania", "mask": "M__RIT____", "icon": "flag:mr", "hint": "Not Mauritius!" }
+  ],
+  "outro": { "bonus": { "kind": "letters", "answer": "Kiribati", "mask": "K_R_B__I" }, "cta": "Comment your answer" }
+}

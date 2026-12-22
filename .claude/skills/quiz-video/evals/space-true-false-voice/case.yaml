@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: space-true-false-voice
+expected_outcome: |
+  A vertical MP4 of true or false statements about space, spoken by a voice, with correct answers and short explanations.
