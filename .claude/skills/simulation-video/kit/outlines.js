@@ -1,5 +1,5 @@
 // Items whose light runs around a closed outline: any shape, any country, any symbol. Height of the light -> graph -> pitch.
-import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import opentype from 'opentype.js'; import { CY, TAU, seg } from './timeline.js';
+import fs from 'node:fs'; import { fileURLToPath } from 'node:url'; import opentype from 'opentype.js'; import { V, CY, MID, PEN, TAU, seg } from './timeline.js';
 const here = f => new URL(f, import.meta.url);
 const len = p => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + Math.hypot(b[0] - a[0], b[1] - a[1]); }, 0), signed = p => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
 const box = ps => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const p of ps) for (const [x, y] of p) { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return [a, b, c, d]; };
@@ -7,14 +7,14 @@ function resample(p, n) { const L = len(p), o = []; let i = 0, acc = 0, a = p[0]
 const soften = (p, r) => { if (!r) return p; const n = p.length, w = []; let W = 0; for (let k = -3 * r; k <= 3 * r; k++) { const v = Math.exp(-k * k / 2 / r / r); w.push([k, v]); W += v; } return p.map((_, i) => { let x = 0, y = 0; for (const [k, v] of w) { const q = p[(i + k + 3 * n) % n]; x += q[0] * v; y += q[1] * v; } return [x / W, y / W]; }); };
 
 // main: the outline the light follows, y up, any unit. rest: other outlines, drawn dim. Everything else is optional.
-export function outline({ main, rest = [], frame, soft = 0, lap = 4.6, ease = 1, laps = 2, start = 'top', clockwise = true, width = 640, height = 470, right = 1830, lapLabel = 'once around', ...o }) {
+export function outline({ main, rest = [], frame, soft = 0, lap = 4.6, ease = 1, laps = 2, start = V ? 'right' : 'top', clockwise = true, width = 640, height = V ? 640 : 470, right = 1830, lapLabel = 'once around', ...o }) {
   if (signed(main) > 0 === clockwise) main = main.slice().reverse();
-  const [a, b, c, d] = frame || box([main, ...rest]), k = Math.min(width / (b - a), height / (d - c)), w = (b - a) * k, cx = right - Math.max(w, 420) / 2, to = ([x, y]) => [cx + (x - (a + b) / 2) * k, CY - (y - (c + d) / 2) * k];
+  const [a, b, c, d] = frame || box([main, ...rest]), k = Math.min(width / (b - a), height / (d - c)), w = (b - a) * k, cx = V ? MID : right - Math.max(w, 420) / 2, to = ([x, y]) => [cx + (x - (a + b) / 2) * k, CY - (y - (c + d) / 2) * k];
   let P = main.map(to); const N = Math.max(600, Math.round(len(P) / 1.2)); P = soften(resample(P, N), soft);
   let i0 = 0; if (start === 'top') P.forEach((p, i) => { if (p[1] < P[i0][1] - .01) i0 = i; }); else if (start === 'right') P.forEach((p, i) => { if (p[0] > P[i0][0] + .01) i0 = i; }); P = P.slice(i0).concat(P.slice(0, i0));
   const R = rest.map(r => r.map(to)), turns = t => t <= 0 ? 0 : t < ease ? t * t / 2 / ease / lap : (t - ease / 2) / lap, at = t => { const u = (turns(t) % 1) * N, i = Math.floor(u) % N, f = u - Math.floor(u), p = P[i], q = P[(i + 1) % N]; return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; }, T = n => n * lap + ease / 2;
-  const run = o.run ?? T(laps) + .35, pen = Math.round(cx - w / 2 - 95);
-  return { type: 'outline', pen, run, at: T(1) + .15, axis: [CY], grid: Array.from({ length: laps * 4 + 1 }, (_, i) => [i ? T(i / 4) : 0, '']), ox: t => at(t)[0], y: t => at(t)[1], outlinePx: P,
+  const run = o.run ?? T(laps) + .35, pen = V ? PEN : Math.round(cx - w / 2 - 95);
+  return { type: 'outline', pen, run, at: T(1) + .15, axis: [MID], grid: Array.from({ length: laps * 4 + 1 }, (_, i) => [i ? T(i / 4) : 0, '']), ox: t => at(t)[0], y: t => at(t)[1], outlinePx: P,
     draw(K) { for (const r of R) K.path([...r, r[0]], K.INK, 2, .3); K.fill(P, K.INK, .045); K.path([...P, P[0]], K.INK, 2.5, .38); const n = Math.min(N, Math.floor(turns(K.s) * N)); if (n > 1) K.path([...P.slice(0, n), n === N ? P[0] : at(K.s)], 'height', 4.5, .9); },
     marks(K) { for (let i = 1; i <= laps; i++) K.bracket(i > 1 ? T(i - 1) : 0, T(i), 852, lapLabel, 14, 902); }, ...o };
 }

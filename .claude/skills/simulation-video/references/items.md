@@ -39,11 +39,13 @@ History claims about symbols are often repeated wrongly. Florian Cajori's *A His
 
 Seen from above, with the true shape and the true speed changes (Kepler). The closest point is at the top, so a stretched orbit gives sharp high notes and long low ones.
 
-- `others: ['earth', 'venus']` draws more planets dim, on the same clock. They share the frame, so the main orbit gets smaller; put the planet farthest out as the main item, or leave `others` out. Their starting places are arbitrary, not a real date.
+- `others: ['earth', 'venus']` draws more planets dim, on the same clock. They share the frame, so the main orbit gets smaller; put the planet farthest out as the main item, or leave `others` out. Named planets start where they really were on the day the main one passed its closest point (first time after 2000), and their orbits are turned the right way; bodies you describe yourself start at arbitrary places. In 9:16 their names are written under their orbits (`names: false` hides them).
 - `sweep: 8` colours equal-time slices (Kepler's second law: they have equal areas).
 - `lap: 4.6`, `laps: 2`, `centre: 'Sun'`. For moons: `orbit({ name: 'The Moon', au: 1, e: .0549, days: 27.32 }, { centre: 'Earth', source: '…' })`; with `days` given, `au` only sets the shape's scale and then needs its own source.
 - The kit writes the clock on screen ("1 second here = 19.1 days"). If you replace `given`, keep that line, because distances and times are otherwise misleading. The first second starts gently, and the scale holds after it.
 - Planet sizes are not to scale; never claim they are.
+
+Pluto is included, though it is a dwarf planet. `item.toScreen([x, y])` turns a place in the orbit's plane (in au, Sun at 0, closest point up) into pixels, for extra marks; `examples/solar-system-vertical.js` marks the years in which Pluto is closer than Neptune with it.
 
 Planet orbits are JPL's mean elements; lengths of the year are checked against measured values.
 

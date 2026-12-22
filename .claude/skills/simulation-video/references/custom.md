@@ -41,3 +41,14 @@ Keep the object in thin pale lines and give the height colour only to the part t
 ## Physics
 
 Write the real equation in SI units and real time, then a scale in pixels per metre. With a formula, use it and prove it with `solve()`; without one, use `solve()` and prove it with a kept quantity (energy) or half the step size. `crossing(h, t0, t1, rising)` finds the exact moment something passes zero, for periods and events.
+
+## In 9:16
+
+After `vertical()` the roles of the two directions swap, since the paper flows down:
+
+- `ox: t => px` is now the moving part that gives pitch and colour. Keep it inside 186 to 894 (the middle is 540) and use most of that width. `y` may be a number or a function; the object has room from about 540 to 1160.
+- `pen: 1235` is the y of the pen; the paper runs from there to 1870. `axis: [540]` are vertical lines, `K.X(t)` gives the y of time t.
+- `K.bracket(t0, t1, …, 'label')` and `K.moment(t, 'label')` both draw one line across the paper at that time, with the label at its left end; their other numbers are ignored.
+- `y2` and `penIsObject` are for 16:9 only.
+
+Once the stills look right, set `vertical: true` on the item, which tells `check` that you looked.

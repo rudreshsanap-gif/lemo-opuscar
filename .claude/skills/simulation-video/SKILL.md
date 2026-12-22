@@ -1,6 +1,6 @@
 ---
 name: simulation-video
-description: Make finished "glowing line on black" simulation videos (MP4 with sound) where a light traces something, its height draws a graph and becomes the pitch you hear. Covers any topic - math shapes, country borders and maps, math symbols and letters, the solar system and orbits, functions and equations, spirals and chaos, pendulums, springs, waves and other physics, or any custom machine. Use this skill whenever the user asks for a simulation video, a math or physics animation for YouTube, "shapes you can hear", "the sound of" a country, planet, symbol or equation, a satisfying line-tracing video, a video like their earlier motion/shape videos, or gives a list of shapes, countries, planets or formulas to animate, even if they do not say "simulation" or name this skill. Prefer it over general animation or Manim skills for this kind of video.
+description: Make finished "glowing line on black" simulation videos (MP4 with sound) where a light traces something, its height draws a graph and becomes the pitch you hear. Covers any topic - math shapes, country borders and maps, math symbols and letters, the solar system and orbits, functions and equations, spirals and chaos, pendulums, springs, waves and other physics, or any custom machine. Use this skill whenever the user asks for a simulation video, a math or physics animation for YouTube, "shapes you can hear", "the sound of" a country, planet, symbol or equation, a satisfying line-tracing video, a video like their earlier motion/shape videos, or gives a list of shapes, countries, planets or formulas to animate, wide (16:9) or vertical (9:16, Shorts, Reels, TikTok), even if they do not say "simulation" or name this skill. Prefer it over general animation or Manim skills for this kind of video.
 ---
 
 # Simulation video
@@ -57,7 +57,24 @@ export default {
 | a physics motion | `motion(name)`: spring, pendulum, ball, wheel, resonance, coupled, fourier, doublePendulum |
 | anything else that moves | a custom item: `{ y: t => …, draw(K) {…} }` |
 
-`node kit/sim.mjs shapes` lists every ready name. `examples/` holds three films that work as they are: `six-kinds.js`, `eight-motions.js` and `custom-crank.js`.
+`node kit/sim.mjs shapes` lists every ready name. `examples/` holds four films that work as they are: `six-kinds.js`, `eight-motions.js`, `custom-crank.js` and, in 9:16, `solar-system-vertical.js`.
+
+## Vertical (9:16)
+
+For Shorts, Reels, TikTok or "9:16", put these two lines at the top of `film.js`, before any item is made, because items take their size and place from the layout:
+
+```js
+import { vertical } from './kit/timeline.js';
+vertical();
+```
+
+The film becomes 1080x1920: words on top, the object below them, and the paper flowing down. The light then hangs straight above its pen, so **left to right** is the pitch and the colour, with right high, like a piano. Words stay clear of the parts of the screen that phone apps cover with buttons. All commands work the same.
+
+- `shape`, `country`, `symbol`, `orbit`, `seenFrom`, `track` and `fn` fit both formats. The ready physics motions (`motion('pendulum')` and the like) exist in 16:9 only: for those, write a custom item (`references/custom.md`, "In 9:16").
+- What matters is how wide a thing is, not how tall. A tall, narrow outline such as Chile gives a flat tune; `check` says so.
+- `y` in items and `toScreen` results are still screen pixels, but `HALF`, the axis and the pitch count from the middle of the width.
+
+`check` and `test` follow whichever format the film uses.
 
 ## What this style is, and why
 
@@ -83,6 +100,6 @@ Choose wording the evidence supports ("about 302,000 km²", "first used in 1706"
 
 ## Making it the user's own
 
-Thin glowing lines, black backgrounds and height as pitch are a genre anyone may work in. Copying one channel is different: it risks a copyright claim and buries the user's own channel. When they show a reference video, take the genre and the quality, and keep the rest original: their own topic order, titles, wording, thumbnails and sound. This kit's layout (object on the right, paper flowing left, answer line below) is already its own; don't rebuild another channel's layout. Never reuse its footage, audio, logo or name. This is practical care, not legal advice.
+Thin glowing lines, black backgrounds and height as pitch are a genre anyone may work in. Copying one channel is different: it risks a copyright claim and buries the user's own channel. When they show a reference video, take the genre and the quality, and keep the rest original: their own topic order, titles, wording, thumbnails and sound. This kit's layouts (object on the right with the paper flowing left; in 9:16 words, object, paper flowing down) are already its own; don't rebuild another channel's layout. Never reuse its footage, audio, logo or name. This is practical care, not legal advice.
 
 All bundled material may be used in monetised videos: Natural Earth is public domain, the fonts are under the SIL Open Font License, and the sound is generated.
