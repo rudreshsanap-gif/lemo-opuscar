@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: five-countries-film
+expected_outcome: |
+  An MP4 with the five named countries in five separate items, each ending on a sourced fact, and a note to the user about India's borders.

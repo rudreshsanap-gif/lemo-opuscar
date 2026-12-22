@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: solar-system-film
+expected_outcome: |
+  A finished MP4 of about a minute with several planet items, one at a time, true orbits and a checked fact each.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: custom-machine-film
+expected_outcome: |
+  A one-item film with a custom or path item whose height follows a yo-yo's real motion, proven two ways.
