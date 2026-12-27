@@ -61,4 +61,14 @@ export const song3 = hero => () => ({ hero, seat: { pip: 1.15, moss: 3.85, dewey
   },
   skip: { key: 1, keyName: 'play', dz: 1.4, yaw: .5, k: 1.14, rot: -.08, open: .8, wide: 1.06, lookU: .6, look: .4, armL: 'up', armR: 'up' },
 });
-export const FRAMES = [song, fast, jam, song2('bird'), song2('bun'), song2('penguin'), song2('frog'), ...['sheep', 'duck', 'panda', 'cat', 'ghost', 'devil'].map(song3)];
+export const song4 = spirit => () => ({ spirit, t: 1, seat: { pip: .92, moss: 3.8, dewey: 6.6, bo: 9.75 }, // the song with the caped ghosts
+  machine: { press: { play: 1 }, sag: .4, reel: .4, progress: .28, level: .75, count: 42, brand: { elements: 'SPIRIT', wisp: 'BOO', hood: 'SPOOKY', candle: 'WICK' }[spirit] },
+  choir: {
+    pip: { yaw: .1, k: 1.08, open: 1, armL: 'up', armR: 'up' },
+    moss: { yaw: -.22, k: 1, happy: 1, open: .75 },
+    dewey: { yaw: -.3, k: 1.08, open: .8, shades: true, rot: -.05, armL: 'out' },
+    bo: { yaw: -.42, k: .92, lid: .46, open: .2 },
+  },
+  skip: { key: 1, keyName: 'play', dz: 1.4, yaw: .42, k: 1.06, rot: -.07, open: .9, flare: 1, sway: -.3, armL: 'up', armR: 'up' },
+});
+export const FRAMES = [song, fast, jam, song2('bird'), song2('bun'), song2('penguin'), song2('frog'), ...['sheep', 'duck', 'panda', 'cat', 'ghost', 'devil'].map(song3), ...['elements', 'wisp', 'hood', 'candle'].map(song4)];

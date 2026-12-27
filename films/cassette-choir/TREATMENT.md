@@ -59,3 +59,8 @@ One frame, like the references, but not frozen: a slow push over the song, a jol
 ## Checks for the look
 
 Frogs readable at phone size; the brightest and only cool colour is the frogs; thin outlines at one weight; nothing important in the top 220 px or the bottom 340 px, where the app puts its buttons.
+
+
+## Cast, round 4 (waiting for a choice)
+
+Rounds 1 to 3 (frogs; birds, buns, penguins; six animals and monsters) were turned down. The sneaker ghost was the favourite, and two pictures were sent as a guide: flame head, big glowing eyes without pupils, cape with a gold clasp, belt with a buckle, tiny body. Round 4 mixes the two: `engine/spirit.js`, four crews (elements, ghost flames, hooded, candles). The pictures guide the ingredients only; the shapes, faces and colours are our own.
