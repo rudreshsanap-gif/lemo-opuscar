@@ -1,66 +1,80 @@
 # Cassette Choir: treatment
 
-Vertical 1080x1920, about 32 s, music and sound effects, no voice, no page name on screen. English lettering only on the machine and the cassette.
+Vertical 1080x1920, 60 fps, 36 s, loops. Music and sound effects, no voice, no page name on screen. English lettering only on the machine and the cassette.
 
 ## Look (from the user's five references; grammar only)
 
 Learn: one flat background colour; one big object in isometric view; thin even outlines (2.6 px at 1080 wide); two or three flat tones per object, taken from the background's own hue; one hard shadow; small round characters who own the one contrasting colour; squash and stretch on almost every move; one simple idea per film; the picture locked to the music.
-Don't take: the hamsters, the bunny, the dolphin, the headphones and sunglasses, the pink-and-mint palette, the objects, the music, any shot.
+Don't take: the hamsters, the bunny, the dolphin, the objects, the music, any shot.
 
-Ours: apricot ground, cream-and-cocoa machine, mint frogs, one tomato red accent. Light from the front left, so shadows fall back and to the right.
+Ours: white and blue ghost flames in purple capes on a chunky cassette recorder. Every button turns the whole world a new flat colour (pink PLAY, yellow FAST-FORWARD, teal STOP, orange REWIND, pale lilac PAUSE, red for trouble) and hangs its own giant symbol in the sky.
 
 ## Three structures
 
-1. **One take, one button at a time.** The choir is on the tape. Each key a small frog stamps on changes the tape, so it changes the choir: play, fast-forward, slow, rewind, pause, then a jam.
-2. **The recording session.** The choir makes the tape, take after take, each spoiled by one frog. The last take is the good one.
+1. **One take, one button at a time.** The choir is on the tape. Each key that is stamped on changes the tape, so it changes the choir.
+2. **The recording session.** The choir makes the tape, take after take, each spoiled by one singer. The last take is the good one.
 3. **Side A, side B.** The same song twice: neat on side A, wild on side B, with the cassette flip as the turn.
 
 **Chosen: 1.** Every gag reads with the sound off, the machine explains the rules by itself, and it holds in one frame. Pulling the tape out and winding it back with a pencil gives it a real turn.
 
-## Logline
+## Logline and arc
 
-Skip, the smallest job in the choir, works the buttons. When he breaks the tape he has to wind his friends back by hand, and they pull him up to sing the last note.
+Skip, the smallest job in the choir, works the buttons. Showing off, Skip blows out a friend's flame, panics, and breaks the tape. Skip winds the friends back by hand, and the friend whose flame went out lifts Skip up to sing the last note.
+
+Set-up: what each button does. Turn: the silence, and Bo's flame going out. Ending: the top note on Bo's flame, the tape runs out, everyone falls asleep, and Skip falls back in from the top (first frame again).
 
 ## The native move: the choir is the tape
 
-One curve, the tape speed v(t), drives everything. Its integral p(t) is the position on the tape. The choir's pose and the sound are both read at p(t): at 2x they are high, thin and fast; at 0.4x low, wide and slow; at a negative speed they really do run backwards. Skip lives in normal time.
+One curve, p(t), is the position on the tape (`engine/timeline.js`). The choir's pose, the size of their flames and the music are all read at p(t): at 2x they are high, thin and tall; as STOP is pushed down slowly they sink low, wide and sleepy; on REWIND they run backwards; on PAUSE they are truly frozen. Skip lives in normal time.
 
 ## Cast
 
-| Frog | Part | Reads by |
+Ghost flames (`engine/spirit.js`, kind `wisp`). The flame is the voice: it rises on a note, drops when they sleep, and can be blown out.
+
+| Ghost | Part | Reads by |
 |---|---|---|
-| Skip | the button frog | red scarf, never still |
-| Pip | soprano | smallest, pale, a flower |
-| Moss | alto | a lily pad worn as a beret |
-| Dewey | tenor | a tiny top hat that jumps on loud notes |
-| Bo | bass | biggest, darkest, sleepy eyelids, a huge throat balloon |
+| Skip | the button ghost | alone on the keys, never still |
+| Pip | soprano | the smallest, first on the wire |
+| Moss | alto | smiling eyes when singing |
+| Dewey | tenor | black sunglasses |
+| Bo | bass | the biggest, sleepy eyelids |
 
-The choir perches on the raised handle like birds on a wire. The bar bends under Bo.
+Rounds 1 to 3 of the cast (frogs; birds, buns, penguins; animals and monsters) were turned down. The user sent two pictures of flame-headed caped characters as a guide and chose "Ghost flames" from round 4. The pictures guided the ingredients only (flame head, glowing eyes, cape, belt); shapes, faces, colours and details are our own.
 
-## Beat sheet (120 BPM, 1 bar = 2 s)
+## Shots and beats (120 BPM, one bar = 2 s)
 
-| Bar | Time | What happens | Sound |
+| Time | What happens | Camera | Why |
 |---|---|---|---|
-| 1 | 0-2 | Skip drops into frame and lands on PLAY; the reels turn, the choir's eyes snap open | thud, key clack, motor |
-| 2-4 | 2-8 | The song. Voices join one at a time, left to right: Pip, Moss, Dewey, Bo | a cappella frogs, one part per bar half |
-| 5-6 | 8-12 | FAST-FORWARD: tall, thin, shaking, tiny voices | tape at 2x |
-| 7-8 | 12-16 | SLOW: they melt wide over the bar; the bar sags | tape sinking to 0.4x |
-| 9 | 16-18 | REWIND: everything runs backwards, Skip is dragged along the keys | reversed voices |
-| 10 | 18-20 | PAUSE: frozen on Bo's biggest balloon. Skip climbs up and pokes it | silence 1, one squeak, pop |
-| 11-12 | 20-24 | The tape bursts out and ties everyone up | rattle, crumple, silence 2 |
-| 13 | 24-26 | Skip winds it back with a red pencil through the reel | ratchet clicks speeding up |
-| 14-15 | 26-30 | PLAY: full chorus; the choir hauls Skip up onto the bar and he takes the top note | everyone, tape hiss gone |
-| 16 | 30-32 | The tape ends: CLACK. All mouths shut. Skip looks down at the keys and drops: the first frame again | key clack, then loop |
+| 0-1.5 | The choir sleeps. Skip drops in and stamps on PLAY; the flames wake | wide, still, jolt | the whole toy at once |
+| 1.5-6 | Voices join one by one: Pip, Moss, Dewey, Bo | close, gliding down the handle, one stop per voice | meet each singer |
+| 6-8 | Everyone together | pull back to wide | the full sound gets the full picture |
+| 8-11 | FAST-FORWARD: tall, thin, chipmunk voices | wide, shaking on the beat | speed |
+| 11-14 | Skip leans on STOP and it sinks slowly; the choir melts | slow push with a growing tilt | the world runs down |
+| 14-16 | REWIND: flames and capes blown sideways | whip back to wide | a slap after the slow |
+| 16-17 | PAUSE on the loudest chord. Silence. Skip looks at us | dead still | first silence |
+| 17-19.6 | Skip floats over, pokes Bo twice, blows. Bo's flame goes out | push in to the two of them | the joke, then the "uh-oh" |
+| 19.6-21 | Panic on the keys | whip pan down, close on the keys | too fast to fix |
+| 21-23.6 | The tape bursts out and ties everyone up. Silence, four blinks | snap back, wider than the start | second silence |
+| 23.6-26 | A pencil. Skip winds the tape back, faster and faster | push to the reel, then ease back | careful work in close-up |
+| 26-30 | PLAY: Bo relights, last chorus, colours change on the beat | wide, bouncing | payoff |
+| 30-34 | Skip lands on Bo's flame and is lifted for the top note | rises with Skip (signature shot) | the small one ends up on top |
+| 34-36 | CLACK, the tape ends. Flames drop one by one. Skip hangs, falls, bounces off Bo and out of frame. Snoring | drops back to the first frame | loop |
 
-## Camera
+## Score and sound
 
-One frame, like the references, but not frozen: a slow push over the song, a jolt on each key, a pull-back for the burst, a push to Skip and the pencil, and back to the opening frame for the loop.
+A minor, Am F C E7, turning to A major on the last note. Each voice is one synthesised ghost singer (woo, oo, doo, wah, bom); finger snaps, then kick, clap, shaker, bass and electric piano; organ, bells and doubled voices in the last chorus. The song is rendered once as a "tape" and then played back through p(t), so the speed-up, the slow-down and the reverse are real.
+
+| Section | Bed | Main sounds | Music |
+|---|---|---|---|
+| 0-2 | quiet room | falling whistle, key stomp, flames catching, four little wake-up yips | finger snaps |
+| 2-8 | motor hum, tape hiss | hop | one voice per second, then the band |
+| 8-16 | motor hum | key stomps, tape whirr, giggle, straining and creaks | tape at 2x, sinking, backwards |
+| 16-20 | nothing | "hm?", float, two boops, breath in, blow, flame snuffed, "uh-oh" | silence |
+| 20-23.6 | nothing | stomps, burst, flapping tape, wraps, snap, four blinks | cut off |
+| 23.6-26 | nothing | pencil ting, ratchet speeding up, tape slurp, cassette click, leap | none |
+| 26-34 | motor hum | flame roar, boing | the last chorus |
+| 34-36 | quiet room | clack, four puffs, drop, boing, slide up, snore | none |
 
 ## Checks for the look
 
-Frogs readable at phone size; the brightest and only cool colour is the frogs; thin outlines at one weight; nothing important in the top 220 px or the bottom 340 px, where the app puts its buttons.
-
-
-## Cast, round 4 (waiting for a choice)
-
-Rounds 1 to 3 (frogs; birds, buns, penguins; six animals and monsters) were turned down. The sneaker ghost was the favourite, and two pictures were sent as a guide: flame head, big glowing eyes without pupils, cape with a gold clasp, belt with a buckle, tiny body. Round 4 mixes the two: `engine/spirit.js`, four crews (elements, ghost flames, hooded, candles). The pictures guide the ingredients only; the shapes, faces and colours are our own.
+Characters readable at phone size; the only blue on screen is the ghosts; thin outlines at one weight; nothing important in the top 220 px or the bottom 340 px, where the app puts its buttons.

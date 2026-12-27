@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><style>@import url('/core/fonts/fonts.css');html,body{margin:0;background:#000}canvas{display:block}</style><canvas id="c"></canvas>
 <script type="module">
-import { scene } from './engine/scene.js'; import { FRAMES } from './engine/frames.js';
+import { frame } from './engine/film.js'; import { DUR, EV } from './engine/timeline.js';
 const cv = document.getElementById('c'); cv.width = innerWidth; cv.height = innerHeight; const c = cv.getContext('2d');
-window.DUR = 32; window.render = t => { c.setTransform(cv.width / 1080, 0, 0, cv.width / 1080, 0, 0); scene(c, FRAMES[Math.min(FRAMES.length - 1, Math.floor(t))]()); };
+window.DUR = DUR; window.EV = EV; window.render = t => { c.setTransform(cv.width / 1080, 0, 0, cv.width / 1080, 0, 0); frame(c, t); };
 document.fonts.load('40px "Lilita One"').then(() => { window.render(0); window.READY = true; });
 </script>
