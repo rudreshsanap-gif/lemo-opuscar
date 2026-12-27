@@ -22,7 +22,7 @@ export function machine(W, st = {}) {
   rbox(W, { x0: .12, y0: .12, x1: L - .12, y1: D - .12, z0: 0, z1: .5, r: .4, top: PAL.dark, left: PAL.dark, right: PAL.darkR });
   rbox(W, { x0: 0, y0: 0, x1: L, y1: D, z0: .5, z1: low, r: .5, top: PAL.dark, left: PAL.left, right: PAL.right, edge: '#EBD2AA' });
   // front left wall: name plate and a row of slots
-  W.on('left', D, k => { k.font = '700 .62px "Lilita One"'; k.textBaseline = 'middle'; k.fillStyle = INK; k.fillText('RIBBIT', .95, -.98); k.font = '400 .4px "Lilita One"'; k.fillStyle = '#8A6643'; k.fillText('RC-5', 3.05, -.94); });
+  W.on('left', D, k => { k.textAlign = 'left'; k.font = '700 .62px "Lilita One"'; k.textBaseline = 'middle'; k.fillStyle = INK; const nm = st.brand || 'RIBBIT', nw = k.measureText(nm).width; k.fillText(nm, .95, -.98); k.font = '400 .4px "Lilita One"'; k.fillStyle = '#8A6643'; k.fillText('RC-5', 1.2 + nw, -.94); });
   for (let i = 0; i < 16; i++) W.shape('left', D, k => rr(k, 6.2 + i * .32, -1.22, .13, .5, .06), { fill: PAL.darkL, lw: LW * .55 });
   // right wall: volume wheel, sockets
   const f = W.p;
@@ -81,7 +81,7 @@ export function cassette(W, x, y, z, st = {}) {
   W.shape('top', zt, k => rr(k, x + .34, y + .26, w - .68, 2.28, .14), { fill: PAL.white });
   [[PAL.red, 1.18, .3], ['#FF9C6E', 1.48, .2], ['#FFD08A', 1.68, .2]].forEach(([f, v, g]) => W.shape('top', zt, k => k.rect(x + .34, y + v, w - .68, g), { fill: f, lw: 0 }));
   W.shape('top', zt, k => rr(k, x + .34, y + .26, w - .68, 2.28, .14), {});
-  W.on('top', zt, k => { k.fillStyle = INK; k.textBaseline = 'middle'; k.font = '400 .62px "Lilita One"'; k.fillText('CHOIR MIX', x + .62, y + .74); k.font = '400 .56px "Lilita One"'; k.fillStyle = PAL.red; k.fillText('A', x + 4.72, y + .74); });
+  W.on('top', zt, k => { k.fillStyle = INK; k.textAlign = 'left'; k.textBaseline = 'middle'; k.font = '400 .62px "Lilita One"'; k.fillText('CHOIR MIX', x + .62, y + .74); k.font = '400 .56px "Lilita One"'; k.fillStyle = PAL.red; k.fillText('A', x + 4.72, y + .74); });
   // window with the two tape packs
   const wx = x + 1.18, wy = y + 1.12, ww = 3.3, wh = 1.16, hy = wy + wh / 2, hx = [x + 1.72, x + 3.94];
   W.shape('top', zt, k => rr(k, wx, wy, ww, wh, .56), { fill: '#3B2A25' });

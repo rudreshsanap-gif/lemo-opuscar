@@ -41,4 +41,14 @@ export const jam = () => { // 3. the tape bursts out; Skip winds it back with a 
     skip: { at: [5.05, 4.75, 2.3], yaw: .62, pitch: -.05, k: .97, rot: .13, tail: [-1.2, .3], eye: { lookX: .5, lookY: .1, open: .8, brow: 1 }, mouth: { w: .5, open: .24, smile: .1 }, armL: [1.36, .62], armR: [1.5, 1.05] },
   };
 };
-export const FRAMES = [song, fast, jam];
+export const song2 = kind => () => ({ kind, seat: { pip: 1.35, moss: 3.95, dewey: 6.35, bo: 9.55 }, // the song with one of the simple-shape crews
+  machine: { press: { play: 1 }, sag: .5, reel: .4, progress: .28, level: .75, count: 42, brand: { bird: 'CHIRP', bun: 'STEAMY', penguin: 'WADDLE' }[kind] },
+  choir: {
+    pip: { yaw: .15, k: 1.12, mouth: { w: .34, open: .9, smile: .1 }, eye: { lookY: .5, lookX: .1 }, armL: 'up', armR: 'up' },
+    moss: { yaw: -.12, k: 1.02, rot: -.07, mouth: { w: .5, open: .85, smile: .6 }, eye: { happy: 1 }, armL: 'cheek', armR: 'cheek' },
+    dewey: { yaw: -.3, k: 1.12, rot: .05, mouth: { w: .34, open: 1, smile: 0 }, eye: { lookY: .5, lookX: -.3 }, armL: 'up' },
+    bo: { yaw: -.32, k: .95, mouth: { w: .42, open: .3, smile: .2 }, eye: { lookX: -.3 } },
+  },
+  skip: { key: 1, keyName: 'play', dz: 1.5, yaw: .55, pitch: .35, k: 1.1, rot: -.1, tail: [-1, .35], mouth: { w: .5, open: .75, smile: .7 }, eye: { lookX: .4, lookY: .5 }, armL: 'up', armR: 'up' },
+});
+export const FRAMES = [song, fast, jam, song2('bird'), song2('bun'), song2('penguin'), song2('frog')];
