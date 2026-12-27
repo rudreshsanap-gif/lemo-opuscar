@@ -51,4 +51,14 @@ export const song2 = kind => () => ({ kind, seat: { pip: 1.35, moss: 3.95, dewey
   },
   skip: { key: 1, keyName: 'play', dz: 1.5, yaw: .55, pitch: .35, k: 1.1, rot: -.1, tail: [-1, .35], mouth: { w: .5, open: .75, smile: .7 }, eye: { lookX: .4, lookY: .5 }, armL: 'up', armR: 'up' },
 });
-export const FRAMES = [song, fast, jam, song2('bird'), song2('bun'), song2('penguin'), song2('frog')];
+export const song3 = hero => () => ({ hero, seat: { pip: 1.15, moss: 3.85, dewey: 6.55, bo: 9.55 }, // the song with one repeated character
+  machine: { press: { play: 1 }, sag: .4, reel: .4, progress: .28, level: .75, count: 42, brand: { sheep: 'BAAA', duck: 'QUACK', panda: 'BAMBOO', cat: 'MEOW', ghost: 'BOO', devil: 'HOWL' }[hero] },
+  choir: {
+    pip: { yaw: .1, k: 1.2, open: 1, wide: 1.05, armL: 'up' },
+    moss: { yaw: -.25, k: 1.0 },
+    dewey: { yaw: -.3, k: 1.06, open: .8, shades: true, rot: -.05 },
+    bo: { yaw: -.42, k: .92, lid: hero === 'devil' ? .12 : .45, open: hero === 'duck' ? 0 : .25 },
+  },
+  skip: { key: 1, keyName: 'play', dz: 1.4, yaw: .5, k: 1.14, rot: -.08, open: .8, wide: 1.06, lookU: .6, look: .4, armL: 'up', armR: 'up' },
+});
+export const FRAMES = [song, fast, jam, song2('bird'), song2('bun'), song2('penguin'), song2('frog'), ...['sheep', 'duck', 'panda', 'cat', 'ghost', 'devil'].map(song3)];

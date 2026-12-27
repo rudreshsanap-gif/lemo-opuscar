@@ -20,9 +20,9 @@ export function machine(W, st = {}) {
   const c = W.c, { L, D, H, step, low } = M, press = st.press || {};
   // shell: dark base, cream body, a low shelf for the keys
   rbox(W, { x0: .12, y0: .12, x1: L - .12, y1: D - .12, z0: 0, z1: .5, r: .4, top: PAL.dark, left: PAL.dark, right: PAL.darkR });
-  rbox(W, { x0: 0, y0: 0, x1: L, y1: D, z0: .5, z1: low, r: .5, top: PAL.dark, left: PAL.left, right: PAL.right, edge: '#EBD2AA' });
+  rbox(W, { x0: 0, y0: 0, x1: L, y1: D, z0: .5, z1: low, r: .5, top: PAL.dark, left: PAL.left, right: PAL.right, edge: PAL.edge });
   // front left wall: name plate and a row of slots
-  W.on('left', D, k => { k.textAlign = 'left'; k.font = '700 .62px "Lilita One"'; k.textBaseline = 'middle'; k.fillStyle = INK; const nm = st.brand || 'RIBBIT', nw = k.measureText(nm).width; k.fillText(nm, .95, -.98); k.font = '400 .4px "Lilita One"'; k.fillStyle = '#8A6643'; k.fillText('RC-5', 1.2 + nw, -.94); });
+  W.on('left', D, k => { k.textAlign = 'left'; k.font = '700 .62px "Lilita One"'; k.textBaseline = 'middle'; k.fillStyle = INK; const nm = st.brand || 'RIBBIT', nw = k.measureText(nm).width; k.fillText(nm, .95, -.98); k.font = '400 .4px "Lilita One"'; k.fillStyle = PAL.sub; k.fillText('RC-5', 1.2 + nw, -.94); });
   for (let i = 0; i < 16; i++) W.shape('left', D, k => rr(k, 6.2 + i * .32, -1.22, .13, .5, .06), { fill: PAL.darkL, lw: LW * .55 });
   // right wall: volume wheel, sockets
   const f = W.p;
@@ -30,14 +30,14 @@ export function machine(W, st = {}) {
   for (let i = 0; i < 9; i++) W.shape('right', L, k => rr(k, -3.82 + i * .16, -1.17, .09, .38, .03), { fill: PAL.top, lw: LW * .5 });
   [[-5.0, .19], [-5.7, .19]].forEach(([u, r]) => { W.shape('right', L, k => k.arc(u, -.98, r + .08, 0, TAU), { fill: PAL.darkL }); W.shape('right', L, k => k.arc(u, -.98, r * .6, 0, TAU), { fill: PAL.hole, lw: 0 }); });
   // upper body
-  rbox(W, { x0: 0, y0: 0, x1: L, y1: step, z0: low, z1: H, r: .5, top: PAL.top, left: '#8A6A50', right: PAL.right, bevel: .2, bevelInk: PAL.topHi });
+  rbox(W, { x0: 0, y0: 0, x1: L, y1: step, z0: low, z1: H, r: .5, top: PAL.top, left: PAL.body2, right: PAL.right, bevel: .2, bevelInk: PAL.topHi });
   speaker(W); bay(W, st); trims(W, st);
   for (let i = 0; i < 6; i++) key(W, i, press[KEYS[i]] || 0);
   bar(W, st);
 }
 function key(W, i, pr) {
   const n = KEYS[i], x = KX(i), z1 = lerp(2.5, 1.86, pr), red = n === 'rec';
-  rbox(W, { x0: x, y0: 6.72, x1: x + KW - .1, y1: 8.28, z0: M.low, z1, r: .16, top: red ? PAL.red : PAL.white, left: red ? PAL.redD : '#E3CFAE', right: red ? '#8E2417' : '#B99B78', bevel: .13, bevelInk: red ? '#FF8A70' : '#EADBBF' });
+  rbox(W, { x0: x, y0: 6.72, x1: x + KW - .1, y1: 8.28, z0: M.low, z1, r: .16, top: red ? PAL.red : PAL.white, left: red ? PAL.redD : PAL.keyL, right: red ? PAL.recR : PAL.keyR, bevel: .13, bevelInk: red ? PAL.recB : PAL.keyB });
   const cx = x + KW / 2 - .05, cy = 7.5, col = red ? PAL.white : INK;
   W.on('top', z1, k => { k.fillStyle = col; const tri = (u, d, s = .34) => { k.beginPath(); k.moveTo(u - d * s * 1.05, cy - s * .8); k.lineTo(u + d * s * 1.55, cy); k.lineTo(u - d * s * 1.05, cy + s * .8); k.closePath(); k.fill(); };
     if (n === 'rec') { k.beginPath(); k.arc(cx, cy, .3, 0, TAU); k.fill(); }
@@ -61,10 +61,10 @@ function trims(W, st) {
   W.shape('top', z, k => k.arc(7.55, .88, .15, 0, TAU), { fill: PAL.darkL, lw: LW * .7 });
   // level meter
   W.shape('top', z, k => rr(k, 8.2, .48, 2.3, .8, .12), { fill: PAL.white }); const a = lerp(-1.0, 1.0, st.level ?? .7);
-  W.c.save(); W.c.beginPath(); W.on('top', z, k => rr(k, 8.2, .48, 2.3, .8, .12)); W.c.clip(); W.shape('top', z, k => { k.moveTo(9.9, .48); k.lineTo(10.5, .48); k.lineTo(10.5, 1.28); k.lineTo(9.62, 1.28); }, { fill: '#FFC0AE', lw: 0 });
-  W.shape('top', z, k => { k.moveTo(9.35, 1.7); k.lineTo(9.35 + Math.sin(a) * 1.15, 1.7 - Math.cos(a) * 1.05); }, { ink: PAL.red, lw: LW * 1.1 });
+  W.c.save(); W.c.beginPath(); W.on('top', z, k => rr(k, 8.2, .48, 2.3, .8, .12)); W.c.clip(); W.shape('top', z, k => { k.moveTo(9.9, .48); k.lineTo(10.5, .48); k.lineTo(10.5, 1.28); k.lineTo(9.62, 1.28); }, { fill: PAL.meter, lw: 0 });
+  W.shape('top', z, k => { k.moveTo(9.35, 1.7); k.lineTo(9.35 + Math.sin(a) * 1.15, 1.7 - Math.cos(a) * 1.05); }, { ink: PAL.needle, lw: LW * 1.1 });
   for (let i = 0; i < 7; i++) { const b = lerp(-1.05, 1.05, i / 6); W.shape('top', z, k => { k.moveTo(9.35 + Math.sin(b) * 1.0, 1.72 - Math.cos(b) * 1.0); k.lineTo(9.35 + Math.sin(b) * 1.12, 1.72 - Math.cos(b) * 1.14); }, { lw: LW * .6 }); } W.c.restore(); W.shape('top', z, k => rr(k, 8.2, .48, 2.3, .8, .12), {});
-  W.shape('top', z, k => k.arc(11.1, .88, .17, 0, TAU), { fill: st.on === false ? '#8d5b4b' : PAL.red });
+  W.shape('top', z, k => k.arc(11.1, .88, .17, 0, TAU), { fill: st.on === false ? PAL.darkL : PAL.led });
   // microphone slots and screws
   for (let i = 0; i < 5; i++) W.shape('top', z, k => rr(k, 1.0 + i * .26, .62, .12, .42, .06), { fill: PAL.darkR, lw: 0 });
 }
@@ -77,9 +77,9 @@ function bay(W, st) {
 }
 export function cassette(W, x, y, z, st = {}) {
   const w = 5.66, h = 3.5, t = .3, zt = z + t, ph = st.reel || 0, q = st.progress ?? .3;
-  rbox(W, { x0: x, y0: y, x1: x + w, y1: y + h, z0: z, z1: zt, r: .2, top: '#5C463E', left: PAL.dark, right: PAL.darkR, bevel: .1, bevelInk: '#8A6E62' });
+  rbox(W, { x0: x, y0: y, x1: x + w, y1: y + h, z0: z, z1: zt, r: .2, top: PAL.shell, left: PAL.dark, right: PAL.darkR, bevel: .1, bevelInk: PAL.shellB });
   W.shape('top', zt, k => rr(k, x + .34, y + .26, w - .68, 2.28, .14), { fill: PAL.white });
-  [[PAL.red, 1.18, .3], ['#FF9C6E', 1.48, .2], ['#FFD08A', 1.68, .2]].forEach(([f, v, g]) => W.shape('top', zt, k => k.rect(x + .34, y + v, w - .68, g), { fill: f, lw: 0 }));
+  [[PAL.s1, 1.18, .3], [PAL.s2, 1.48, .2], [PAL.s3, 1.68, .2]].forEach(([f, v, g]) => W.shape('top', zt, k => k.rect(x + .34, y + v, w - .68, g), { fill: f, lw: 0 }));
   W.shape('top', zt, k => rr(k, x + .34, y + .26, w - .68, 2.28, .14), {});
   W.on('top', zt, k => { k.fillStyle = INK; k.textAlign = 'left'; k.textBaseline = 'middle'; k.font = '400 .62px "Lilita One"'; k.fillText('CHOIR MIX', x + .62, y + .74); k.font = '400 .56px "Lilita One"'; k.fillStyle = PAL.red; k.fillText('A', x + 4.72, y + .74); });
   // window with the two tape packs
@@ -88,15 +88,15 @@ export function cassette(W, x, y, z, st = {}) {
   W.c.save(); W.c.beginPath(); W.on('top', zt, k => rr(k, wx, wy, ww, wh, .56)); W.c.clip(); [lerp(1.35, .62, q), lerp(.62, 1.35, q)].forEach((r, i) => W.shape('top', zt, k => k.arc(hx[i], hy, r, 0, TAU), { fill: PAL.tape, ink: '#2b1a14', lw: LW * .7 })); W.c.restore(); W.shape('top', zt, k => rr(k, wx, wy, ww, wh, .56), {});
   hx.forEach((u, i) => { W.shape('top', zt, k => k.arc(u, hy, .46, 0, TAU), { fill: PAL.white }); W.shape('top', zt, k => k.arc(u, hy, .31, 0, TAU), { fill: PAL.hole, lw: LW * .7 }); if (st.spin) { W.shape('top', zt, k => k.arc(u, hy, .22, 0, TAU), { ink: PAL.white, lw: 3 }); } else for (let j = 0; j < 6; j++) { const a = ph * (i ? 1 : .85) + j / 6 * TAU; W.shape('top', zt, k => { k.moveTo(u + Math.cos(a) * .33, hy + Math.sin(a) * .33); k.lineTo(u + Math.cos(a) * .18, hy + Math.sin(a) * .18); }, { ink: PAL.white, lw: 5 }); } });
   // foot of the shell
-  W.shape('top', zt, k => { k.moveTo(x + 1.0, y + h); k.lineTo(x + 1.2, y + 2.76); k.lineTo(x + w - 1.2, y + 2.76); k.lineTo(x + w - 1.0, y + h); }, { fill: '#6E564C', lw: LW * .8 });
+  W.shape('top', zt, k => { k.moveTo(x + 1.0, y + h); k.lineTo(x + 1.2, y + 2.76); k.lineTo(x + w - 1.2, y + 2.76); k.lineTo(x + w - 1.0, y + h); }, { fill: PAL.foot, lw: LW * .8 });
   [1.55, 2.3, 3.36, 4.1].forEach((u, i) => W.shape('top', zt, k => k.arc(x + u, y + 3.12, i % 3 ? .1 : .13, 0, TAU), { fill: PAL.hole, lw: 0 }));
-  [[.17, .17], [w - .17, .17], [.17, h - .17], [w - .17, h - .17]].forEach(([u, v]) => W.shape('top', zt, k => k.arc(x + u, y + v, .07, 0, TAU), { fill: '#C9A982', lw: 0 }));
+  [[.17, .17], [w - .17, .17], [.17, h - .17], [w - .17, h - .17]].forEach(([u, v]) => W.shape('top', zt, k => k.arc(x + u, y + v, .07, 0, TAU), { fill: PAL.dot, lw: 0 }));
 }
 function bar(W, st) {
   const c = W.c, sag = st.sag || 0, P = barPts(W, sag).map(q => W.p(...q));
   [[.35], [M.L - .35]].forEach(([x]) => rbox(W, { x0: x - .34, y0: M.by - .3, x1: x + .34, y1: M.by + .34, z0: M.H, z1: M.H + .42, r: .14, top: PAL.darkL, left: PAL.dark, right: PAL.darkR }));
   tube(c, P, W.s * .34, PAL.dark, { hi: PAL.darkL });
   const g = []; for (let i = 0; i <= 12; i++) { const x = lerp(1.35, 10.7, i / 12); g.push(W.p(x, M.by, barZ(x, sag))); }
-  tube(c, g, W.s * .56, PAL.dark, { hi: '#8A6E62' });
+  tube(c, g, W.s * .56, PAL.dark, { hi: PAL.shellB });
   c.strokeStyle = PAL.darkR; c.lineWidth = LW * .8; for (let i = 1; i < 44; i++) { const x = lerp(1.35, 10.7, i / 44), [X, Y] = W.p(x, M.by, barZ(x, sag)); c.beginPath(); c.moveTo(X + 3, Y - W.s * .1); c.lineTo(X + 3, Y + W.s * .25); c.stroke(); }
 }

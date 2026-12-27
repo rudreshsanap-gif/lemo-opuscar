@@ -4,6 +4,7 @@ export const PAL = {
   bg: '#FFB45C', shadow: '#E08E3A',
   top: '#F7E6C8', topHi: '#FFF6E2', left: '#D9B98C', right: '#A98260',
   dark: '#4A3630', darkL: '#6A5046', darkR: '#33241F', hole: '#241814',
+  body2: '#8A6A50', edge: '#EBD2AA', keyL: '#E3CFAE', keyR: '#B99B78', keyB: '#EADBBF', recR: '#8E2417', recB: '#FF8A70', shell: '#5C463E', shellB: '#8A6E62', foot: '#6E564C', dot: '#C9A982', s1: '#E8472F', s2: '#FF9C6E', s3: '#FFD08A', meter: '#FFC0AE', sub: '#8A6643', needle: '#E8472F', led: '#E8472F',
   red: '#E8472F', redD: '#B22F1E', white: '#FFFDF6', tape: '#5A3A2C', tapeHi: '#9A6B50',
 };
 export const LW = 2.6;
@@ -76,4 +77,11 @@ export function tube(c, pts, w, col, { hi, lw = LW, cap = 'round', closed = fals
   c.strokeStyle = INK; c.lineWidth = w + 2 * lw; c.stroke(P);
   c.strokeStyle = col; c.lineWidth = w; c.stroke(P);
   if (hi) { c.save(); c.translate(-w * .2, -w * .22); c.strokeStyle = hi; c.lineWidth = w * .2; c.stroke(P); c.restore(); }
+}
+
+// tint every part of the machine from the background's own hue
+export function theme(bg, sh) {
+  const n = parseInt(bg.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn || 1;
+  const H = ((mx === r ? (g - b) / d + 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60) % 360, h = (s, l) => { s /= 100; l /= 100; const f = q => { const k = (q + H / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+  Object.assign(PAL, { bg, shadow: sh, top: h(32, 86), topHi: h(40, 95), left: h(20, 68), right: h(18, 49), dark: h(16, 24), darkL: h(14, 38), darkR: h(18, 15), hole: h(20, 9), body2: h(18, 40), edge: h(26, 78), keyL: h(18, 76), keyR: h(16, 56), keyB: h(24, 86), red: '#141216', redD: '#0a090b', recR: '#000000', recB: '#5a5660', shell: h(14, 32), shellB: h(14, 48), foot: h(14, 42), dot: h(20, 70), s1: '#141216', s2: h(60, 58), s3: h(60, 78), meter: h(50, 80), sub: h(20, 36), needle: '#141216', led: '#ffffff', white: '#ffffff' });
 }
