@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Export</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Writes the tank as a GLB: plain PBR materials, named parts, two animations.
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { PALETTES, FIXED, buildTank } from './tank.js';
+const p = { ...FIXED, ...PALETTES.Lagoon }, rough = { steel: .35, dark: .7, ink: .9, tread: .8, glow: .3, cloth: .9 }, mats = {};
+for (const k of ['body', 'trim', 'accent', 'cloth', 'flag', 'glow', 'steel', 'dark', 'ink', 'tread']) {
+  mats[k] = new THREE.MeshStandardMaterial({ name: k, color: p[k], roughness: rough[k] ?? .5, metalness: k === 'steel' ? .4 : 0, vertexColors: k === 'tread', side: k === 'flag' ? THREE.DoubleSide : THREE.FrontSide });
+  if (k === 'glow') mats[k].emissive.set(p.glow);
+}
+const tank = buildTank(mats), scene = new THREE.Scene().add(tank.root); let link, tris = 0;
+const box = new THREE.Box3().setFromObject(tank.root);
+tank.root.traverse(o => { if (!o.isMesh) return;
+  const slim = g => { g.deleteAttribute('partId'); return mergeVertices(g, 1e-4); };
+  o.geometry = o.userData.mat === 'tread' ? link ??= slim(o.geometry) : slim(o.geometry);
+  tris += o.geometry.index.count / 3; });
+tank.root.traverse(o => { o.userData = o.userData.links ? { ...o.userData } : {}; });
+
+const DUR = 5, K = 73, times = [...Array(K)].map((_, i) => i / (K - 1) * DUR), X = new THREE.Vector3(1, 0, 0), q = new THREE.Quaternion(), tr = [];
+const spin = (n, turns) => { const tt = [], v = []; for (let i = 0; i <= turns * 4; i++) { tt.push(i / (turns * 4) * DUR); q.setFromAxisAngle(X, i * Math.PI / 2).toArray(v, i * 4); } tr.push(new THREE.QuaternionKeyframeTrack(n.name + '.quaternion', tt, v)); };
+tank.pods.forEach(pd => {
+  const { path, pitch, links, wheels } = pd.userData, go = Math.round(links.length / pd.scale.x) * pitch;
+  links.forEach((n, i) => { const P = [], R = []; let prev; for (const t of times) { const a = path.at(i * pitch + go * t / DUR); P.push(0, a.y, a.z); let r = a.rot; if (prev != null) while (r - prev < -Math.PI) r += 2 * Math.PI; prev = r; q.setFromAxisAngle(X, r); R.push(...q.toArray()); }
+    tr.push(new THREE.VectorKeyframeTrack(n.name + '.position', times, P), new THREE.QuaternionKeyframeTrack(n.name + '.quaternion', times, R)); });
+  [.46, .37, .37, .15].forEach((r, i) => spin(wheels[i], Math.round(go / (2 * Math.PI * r))));
+});
+const bob = [...Array(61)].map((_, i) => i / 60 * DUR); tr.push(new THREE.VectorKeyframeTrack('Body.position', bob, bob.flatMap(t => [0, .018 * Math.sin(t / DUR * 2 * Math.PI * 12), 0])));
+const lt = [0, 1, 2, 3, 4, 5, 6], quat = (ax, a) => a.flatMap(d => q.setFromAxisAngle(ax, d * Math.PI / 180).toArray());
+const clips = [new THREE.AnimationClip('Drive', DUR, tr), new THREE.AnimationClip('Look around', 6, [new THREE.QuaternionKeyframeTrack('Turret.quaternion', lt, quat(new THREE.Vector3(0, 1, 0), [0, 38, 38, 0, -38, -38, 0])), new THREE.QuaternionKeyframeTrack('Gun.quaternion', lt, quat(X, [0, 0, -22, 0, 0, -14, 0]))])];
+tank.root.traverse(o => { o.userData = {}; });
+const out = await new GLTFExporter().parseAsync(scene, { binary: true, animations: clips });
+const s = box.getSize(new THREE.Vector3());
+window.__out = { b64: await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(new Blob([out])); }), tris, size: s.toArray(), min: box.min.toArray() };
+</script>
